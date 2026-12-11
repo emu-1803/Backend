@@ -1,6 +1,9 @@
 import express from "express";
 import dotenv from "dotenv";
+
 import observabilityMiddleware from "./middlewares/observability.middleware";
+import errorMiddleware from "./middlewares/error.middleware";
+import userRoutes from "./routes/user.routes";
 
 dotenv.config();
 
@@ -16,5 +19,10 @@ app.get("/", (req, res) => {
     message: "Task 1 API is running successfully!",
   });
 });
+
+app.use("/api/users", userRoutes);
+
+// Register LAST
+app.use(errorMiddleware);
 
 export default app;
